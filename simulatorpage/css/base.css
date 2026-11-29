@@ -4,88 +4,55 @@
    Muốn đổi màu cả trang chỉ cần sửa ở đây.
 */
 
-/* Layout: central bank policy room — tools column | data dashboard | cause-and-effect column */
-/* Bảng màu chế độ SÁNG (mặc định). */
+/*
+   BẢNG MÀU: lấy theo theme của trang Login / Sign up (tailwind.config trong login.html),
+   để cả ứng dụng cùng một phong cách: nền xanh navy đậm, màu chủ đạo tím-chàm.
+   Tên trong ngoặc là tên màu tương ứng bên Tailwind config.
+*/
 :root {
-  --bg: #eef1ee;
-  --surface: #ffffff;
-  --surface-2: #f6f8f6;
-  --ink: #14201c;
-  --muted: #5b6a63;
-  --line: #d6ddd8;
-  --accent: #0e6a54;
-  --accent-ink: #ffffff;
-  --brass: #a87a26;
-  --good: #2c8148;
-  --warn: #b8730c;
-  --bad: #bf3d2a;
-  --good-bg: #e3f1e7;
-  --warn-bg: #fbefd9;
-  --bad-bg: #f8e3df;
-  --s-pi: #bf3d2a;
-  --s-u: #2b5c9c;
-  --s-g: #0e6a54;
-  --s-rate: #14201c;
-  --s-L: #2b5c9c;
-  --s-lend: #a87a26;
-  --f-display: "Fraunces", "Georgia", "Times New Roman", serif;
-  --f-body:
-    "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, "Helvetica Neue",
-    Arial, sans-serif;
-  --r: 10px;
-  color-scheme: light;
-}
-/* Tự chuyển sang màu TỐI nếu máy người dùng đang bật chế độ tối (trừ khi trang ép data-theme="light"). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1311;
-    --surface: #151e1b;
-    --surface-2: #1b2622;
-    --ink: #e4ebe7;
-    --muted: #95a59d;
-    --line: #2a3732;
-    --accent: #3cb08c;
-    --accent-ink: #06150f;
-    --brass: #d3a54e;
-    --good: #5cc07c;
-    --warn: #e3a23c;
-    --bad: #ef7a63;
-    --good-bg: #173023;
-    --warn-bg: #352812;
-    --bad-bg: #3a1d18;
-    --s-pi: #ef7a63;
-    --s-u: #79a6e6;
-    --s-g: #3cb08c;
-    --s-rate: #e4ebe7;
-    --s-L: #79a6e6;
-    --s-lend: #d3a54e;
-    color-scheme: dark;
-  }
-}
-/* Ép chế độ tối bằng thuộc tính data-theme="dark" trên thẻ <html>. */
-:root[data-theme="dark"] {
-  --bg: #0d1311;
-  --surface: #151e1b;
-  --surface-2: #1b2622;
-  --ink: #e4ebe7;
-  --muted: #95a59d;
-  --line: #2a3732;
-  --accent: #3cb08c;
-  --accent-ink: #06150f;
-  --brass: #d3a54e;
+  /* Nền và bề mặt */
+  --bg: #0b1326; /* background / surface */
+  --surface-0: #060e20; /* surface-container-lowest: thanh trên cùng */
+  --surface: #131b2e; /* surface-container-low: các khung (panel) */
+  --surface-2: #171f33; /* surface-container: ô bên trong khung */
+  --surface-3: #222a3d; /* surface-container-high: khi rê chuột */
+  --line: #2d3449; /* surface-container-highest: đường viền */
+
+  /* Chữ */
+  --ink: #dae2fd; /* on-surface: chữ chính */
+  --muted: #908fa0; /* outline: chữ phụ, nhãn */
+
+  /* Màu chủ đạo */
+  --accent: #c0c1ff; /* primary: link, tab đang chọn, điểm nhấn */
+  --accent-ink: #1000a9; /* on-primary: chữ đặt trên nền --accent */
+  --accent-from: #8083ff; /* primary-container: đầu dải màu của nút chính */
+  --accent-to: #3626ce; /* secondary-container: cuối dải màu của nút chính */
+  --accent-glow: rgba(128, 131, 255, 0.35); /* quầng sáng quanh logo / nút */
+
+  /* Màu trạng thái (tốt / cảnh báo / xấu) */
   --good: #5cc07c;
   --warn: #e3a23c;
-  --bad: #ef7a63;
-  --good-bg: #173023;
-  --warn-bg: #352812;
-  --bad-bg: #3a1d18;
-  --s-pi: #ef7a63;
-  --s-u: #79a6e6;
-  --s-g: #3cb08c;
-  --s-rate: #e4ebe7;
-  --s-L: #79a6e6;
-  --s-lend: #d3a54e;
-  color-scheme: dark;
+  --bad: #ffb4ab; /* error */
+  --good-bg: #15302a;
+  --warn-bg: #33281a;
+  --bad-bg: #3b1d27;
+
+  /* Màu các đường trên biểu đồ (cần khác nhau rõ ràng) */
+  --brass: #d3a54e; /* vàng đồng: uy tín, tín dụng, output gap */
+  --s-pi: #ff8a7a; /* lạm phát */
+  --s-u: #7ea6ff; /* thất nghiệp */
+  --s-g: #5cc07c; /* tăng trưởng GDP */
+  --s-rate: #dae2fd; /* lãi suất chính sách */
+  --s-L: #7ea6ff; /* lợi suất 10 năm */
+  --s-lend: #d3a54e; /* lãi suất vay */
+
+  /* Font giống trang Login: Plus Jakarta Sans cho tiêu đề, Inter cho chữ thường */
+  --f-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --f-body:
+    "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+  --r: 16px; /* bo góc khung, giống rounded (1rem) bên Tailwind */
+  color-scheme: dark; /* thanh cuộn, ô nhập... của trình duyệt cũng dùng kiểu tối */
 }
 /* border-box: width/height tính luôn cả padding và viền, giúp căn kích thước dễ hơn. */
 * {
@@ -109,12 +76,13 @@ h3 {
   margin: 0;
 }
 h2 {
-  font: 650 22px/1.25 var(--f-display);
+  font: 700 22px/1.25 var(--f-display);
+  letter-spacing: -0.01em;
 }
 h3 {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -143,4 +111,9 @@ strong {
 }
 .small {
   font-size: 12.5px;
+}
+/* Bôi đen chữ: dùng màu chủ đạo giống trang Login */
+::selection {
+  background: var(--accent-from);
+  color: var(--accent-ink);
 }

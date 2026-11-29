@@ -43,11 +43,12 @@ export const T = () => APP.run.H.length - 1;
 export const fgText = (v) => FG_LEVELS.find((f) => f.v === v);
 // Bộ sốc mặc định, và bảng màu cho các đường trong tab So sánh.
 export const DEFAULT_SEED = 2026;
+// Các màu sáng, khác nhau rõ ràng để nhìn rõ trên nền tối (theme giống trang Login).
 export const CMP_COLORS = [
   "var(--accent)",
-  "#bf3d2a",
-  "#2b5c9c",
-  "#a87a26",
-  "#7b52a8",
-  "#6b7a73",
+  "#ff8a7a",
+  "#5cc07c",
+  "#d3a54e",
+  "#7ea6ff",
+  "#e58fd4",
 ];

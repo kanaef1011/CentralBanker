@@ -8,7 +8,7 @@
   align-items: center;
   gap: 12px 20px;
   padding: 12px 20px;
-  background: var(--surface);
+  background: var(--surface-0);
   border-bottom: 1px solid var(--line);
 }
 .brand {
@@ -17,11 +17,24 @@
   gap: 10px;
   margin-right: auto;
 }
-.brand svg {
+/* Ô logo: dải màu tím-chàm + quầng sáng, giống logo trên trang Login */
+.brand-icon {
   flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  box-shadow: 0 0 15px var(--accent-glow);
+  color: #fff;
+}
+.brand-icon .material-symbols-outlined {
+  font-size: 20px;
 }
 .brand h1 {
-  font: 650 19px/1.15 var(--f-display);
+  font: 700 19px/1.15 var(--f-display);
+  letter-spacing: -0.01em;
 }
 .brand .sub {
   font-size: 12px;
@@ -55,7 +68,7 @@
   background: var(--line);
 }
 .qbar i.on {
-  background: var(--accent);
+  background: var(--accent-from);
 }
 .qbar i.y {
   margin-left: 4px;
@@ -78,9 +91,12 @@ nav.tabs {
   display: flex;
   gap: 4px;
   padding: 0 20px;
-  background: var(--surface);
+  background: var(--surface-0);
   border-bottom: 1px solid var(--line);
   overflow-x: auto;
+}
+nav.tabs button:hover {
+  color: var(--ink);
 }
 nav.tabs button {
   border: 0;
@@ -109,9 +125,9 @@ nav.tabs button[aria-selected="true"] {
   border-bottom-color: var(--accent);
 }
 nav.tabs button[aria-selected="true"] .n {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  border-color: transparent;
+  color: #fff;
 }
 
 main {
@@ -178,25 +194,28 @@ main {
   border-color: var(--accent);
 }
 
-/* Nút bấm; .primary = nút chính (tô màu), .big = nút to rộng hết khung. */
+/* Nút bấm; .primary = nút chính (tô màu), .big = nút to rộng hết khung.
+   Bo tròn hẳn (999px) và nút chính dùng dải màu, giống nút "Access Terminal" ở trang Login. */
 .btn {
   border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 7px 12px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 7px 14px;
   font-weight: 500;
 }
 .btn:hover {
   border-color: var(--muted);
+  background: var(--surface-3);
 }
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-to));
+  border-color: transparent;
+  color: #fff;
   font-weight: 600;
+  box-shadow: 0 6px 18px rgba(128, 131, 255, 0.2);
 }
 .btn.primary:hover {
-  filter: brightness(1.07);
+  filter: brightness(1.1);
 }
 .btn:disabled {
   opacity: 0.45;
